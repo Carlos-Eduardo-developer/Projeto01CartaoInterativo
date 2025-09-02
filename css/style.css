@@ -1,0 +1,115 @@
+/* Reset css e Estilos Golbal */ 
+
+:root {
+    --cor-fundo: #f0f2f5;
+    --cor-branco: #ffffff;
+    --cor-texto-primario: #1c1e21;
+    --cor-texto-secundario: #606770;
+    --cor-borda: #dcdfe3;
+    --cor-acento: #007bff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--cor-fundo);
+
+    /* Centralizando o componente na página para visualização */
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    min-height: 100vh;
+}
+
+/* 2. Estilos do Componente Principal: .card */
+
+.card {
+    background-color: var(--cor-branco);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    width: 320px; 
+
+    /* Aqui que começa a mágica da transformação */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* 3. Efeito de hover no Card */
+.card:hover{
+   transform: translateY(-10px); /*movimenta o card para cima em 10px */
+   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* 4. Estilo da imagem do Card */
+.card_image-container {
+    width: 100%;
+    height: 200px; /*Altura fixa para ao container para a imagem */
+}
+
+.card_image-container img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /*Cobre todo o container mantendo a proporção, garante que a imagem cubra o espaço sem distorcer */
+}
+
+/* 5. Estilos do Título do Card (nome, Título e Social) */
+.card_info {
+    padding: 24px;
+}
+
+.card_name {
+    font-size: 1.5rem;
+    color: var(--cor-texto-primario);
+    margin-bottom: 8px;
+}
+
+.card_title {
+    font-size: 1.0rem;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 24px;
+
+}
+
+/* 6. Estilizar os ícones das Redes Sociais utilizando Flexbox */
+.card_social {
+    display: flex; /* Ativa o Flexbox */
+    justify-content: center; /* Centraliza os items no eixo principal (horizontal)*/
+    gap: 16px; /* Espaçamento entre os ícone Sociais*/
+}
+
+.card_social a {
+    display: flex; /* Ativa o flexbox para os links */
+    align-items: center; /* Alinha os ícones verticalmente */
+    justify-content: center; /* Centraliza os ícones horizontalmente */ 
+    width: 40px; /* Largura fixa para os ícones */
+    height: 40px; /* Altura fixa para os ícones */
+    color: var(--cor-acento); 
+    border: 2px solid var(--cor-acento); /* Borda do ícone Social */
+    border-radius: 100%; /* Borda arrendondada para os ícones sociais */
+    font-size: 1.0rem; /* 16px */
+    text-decoration: none; /* Remove o sublinhado dos links */
+    font-weight: bold; /* Deixa o texto mais forte */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transação suave para a cor ao passar o mouse */
+    cursor: pointer; /* restante das regras */
+
+}
+
+.card_social a:hover {
+    background-color: var(--cor-acento);
+    color: var(--cor-branco);
+    border-color: var(--cor-acento);
+}
+
+/* Design Responsivo (primeira Média query)*/
+@media(max-width:400px) {
+    .card {
+        width: 90%; /* O card ocupará 90% da largura da tela */
+    }
+
+}
